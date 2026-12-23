@@ -1,0 +1,16 @@
+begin;
+create extension if not exists pgtap with schema extensions;
+select plan(11);
+select ok((select bool_and(relrowsecurity) from pg_class where oid in ('public.profiles'::regclass, 'public.restaurants'::regclass, 'public.lunch_events'::regclass, 'public.lunch_candidates'::regclass, 'public.lunch_votes'::regclass)), 'all public application tables have RLS');
+select is((select count(*)::integer from pg_policies where schemaname = 'public' and tablename in ('profiles', 'restaurants', 'lunch_events', 'lunch_candidates', 'lunch_votes')), 0, 'no access policies exist before trusted identity verification');
+select ok(not has_table_privilege('anon', 'public.profiles', 'select'), 'anonymous users cannot read profiles');
+select ok(not has_table_privilege('authenticated', 'public.profiles', 'select'), 'authenticated users cannot read profiles yet');
+select ok(not has_table_privilege('authenticated', 'public.restaurants', 'insert'), 'authenticated users cannot insert restaurants yet');
+select ok(not has_table_privilege('authenticated', 'public.lunch_events', 'update'), 'authenticated users cannot update events yet');
+select ok(not has_table_privilege('authenticated', 'public.lunch_votes', 'insert'), 'authenticated users cannot insert votes yet');
+select ok(not has_schema_privilege('authenticated', 'private', 'usage'), 'authenticated users cannot use private schema');
+select ok(not has_schema_privilege('anon', 'private', 'usage'), 'anonymous users cannot use private schema');
+select has_fk('public', 'lunch_events', 'selected_candidate_belongs_to_event', 'selected candidate must belong to the event');
+select col_is_pk('public', 'lunch_votes', array['candidate_id', 'user_id'], 'one vote per user and candidate');
+select * from finish();
+rollback;

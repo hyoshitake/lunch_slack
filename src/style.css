@@ -1,0 +1,6 @@
+:root { font-family: system-ui, sans-serif; color: #28352d; background: #f7f7f0; line-height: 1.6; }
+body { margin: 0; }
+main { max-width: 42rem; margin: 12vh auto; padding: 1.5rem; }
+h1 { font-size: clamp(2rem, 7vw, 3.5rem); line-height: 1.2; }
+.eyebrow { color: #4c765b; font-weight: 700; }
+.notice { margin-top: 3rem; padding: 1rem; background: #e8f0e8; border-radius: .5rem; }
