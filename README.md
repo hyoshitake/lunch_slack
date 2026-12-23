@@ -200,6 +200,18 @@ npm run dev
 npm run build
 ```
 
+## Dockerでのフロントエンド開発
+
+DockerとDocker Composeを用意し、次のコマンドで開発サーバーを起動する。
+
+```bash
+docker compose up --build
+```
+
+ブラウザで `http://localhost:5173` を開く。ソースコードの変更はコンテナに反映される。停止するには `Ctrl+C` の後に `docker compose down` を実行する。依存関係を変更した場合は、名前付きボリューム内のパッケージを更新するため、`docker compose run --rm app npm ci` を実行する。
+
+Supabaseの接続先を使う場合は `.env.example` を `.env` にコピーして公開URLと公開キーを設定する。Composeが `.env` の値を読み取り、アプリコンテナに渡す。秘密情報は設定しない。Supabaseのローカル環境はこのComposeには含まれず、別途Supabase CLIで起動する。ブラウザからアクセスできるSupabaseのURLを設定すること。
+
 ## テスト・受け入れ条件
 
 - [ ] 許可されたSlackユーザーのみログイン後にサービスを利用できる。
